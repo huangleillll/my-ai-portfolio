@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>黄蕾的 AI 作品台</title>
+  <style>
+    body {
+      font-family: "Microsoft YaHei", sans-serif;
+      background: #f5f7fa;
+      margin: 0;
+      padding: 40px 20px;
+    }
+    .container { max-width: 800px; margin: 0 auto; }
+    h1 { color: #e62e8a; }
+    .card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 40px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    }
+    .tag {
+      display: inline-block;
+      background: #e8f0fe;
+      color: #1a73e8;
+      border-radius: 6px;
+      padding: 2px 10px;
+      margin-right: 6px;
+      font-size: 13px;
+    }
+    /* ===== 炫点1：卡片逐条淡入 ===== */
+.card {
+  opacity: 0;                      /* 一开始透明 */
+  animation: fadeUp 0.6s ease forwards;   /* 播放淡入动画 */
+}
+.card:nth-child(2) { animation-delay: 0.1s; }   /* 第1张卡延迟0.1秒出现 */
+.card:nth-child(3) { animation-delay: 0.2s; }   /* 依次类推，形成"逐条浮现" */
+.card:nth-child(4) { animation-delay: 0.3s; }
+.card:nth-child(5) { animation-delay: 0.5s; }
+.card:nth-child(6) { animation-delay: 0.6s; }
+
+@keyframes fadeUp {                /* 动画剧本：从下方浮上来 */
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== 炫点2：标签悬停放大 ===== */
+.tag {
+  transition: transform 0.2s ease;  /* 变化过程用0.2秒，显得顺滑 */
+}
+.tag:hover {                        /* 鼠标悬停在标签上时 */
+  transform: scale(1.15);
+}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>黄蕾的 AI 作品台</h1>
+
+    <div class="card">
+      <h2>我是谁</h2>
+      <p>我是黄蕾，一名大三学生，在自学AI，我感兴趣的方向是用AI提高工作效率，未来想进军AI领域，成为一名AI产品经理</p>
+    </div>
+
+    <div class="card">
+      <h2>作品 1：周报生成器</h2>
+      <p>一句话说明：输入本周做的事，AI 自动生成结构化周报。</p>
+      <p>运行方式：命令行输入 python weekly_report.py</p>
+      <p>技术栈：<span class="tag">Python</span><span class="tag">DeepSeek API</span><span class="tag">Prompt 工程</span></p>
+      <button>点我试试</button>
+    </div>
+
+    <div class="card">
+      <h2>作品 2：自动化事件流（建设中）</h2>
+      <p>一句话说明：客服问题自动分类、自动调用工具处理、全程可视化。</p>
+    </div>
+
+    <div class="card">
+      <h2>技术栈</h2>
+      <p><span class="tag">Python</span><span class="tag">大模型 API</span><span class="tag">Tool Calling</span><span class="tag">HTML</span></p>
+    </div>
+
+    <div class="card">
+      <h2>联系方式</h2>
+      <p>邮箱：17806568950@163.com</p>
+    </div>
+  </div>
+</body>
+</html>
