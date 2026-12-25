@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>事件流演示 · 客服问题自动处理</title>
+  <style>
+    body {
+      font-family: "Microsoft YaHei", sans-serif;
+      background: #0f1420;
+      color: #e8ecf4;
+      margin: 0;
+      padding: 40px 20px;
+    }
+    .container { max-width: 760px; margin: 0 auto; }
+    h1 { font-size: 26px; }
+    .sub { color: #8b95a8; margin-bottom: 28px; }
+    .input-row { display: flex; gap: 10px; margin-bottom: 30px; }
+    input[type="text"] {
+      flex: 1;
+      padding: 12px 16px;
+      border-radius: 8px;
+      border: 1px solid #2a3550;
+      background: #172033;
+      color: #e8ecf4;
+      font-size: 15px;
+    }
+    button {
+      padding: 12px 24px;
+      border-radius: 8px;
+      border: none;
+      background: #3b82f6;
+      color: #fff;
+      font-size: 15px;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+    button:hover { background: #2563eb; transform: translateY(-2px); }
+
+    .timeline { border-left: 2px solid #2a3550; margin-left: 12px; padding-left: 28px; }
+    .node {
+      position: relative;
+      background: #172033;
+      border: 1px solid #2a3550;
+      border-radius: 10px;
+      padding: 16px 18px;
+      margin-bottom: 14px;
+      opacity: 0;
+      animation: fadeUp 0.5s ease forwards;
+    }
+    .node::before {
+      content: "";
+      position: absolute;
+      left: -35px;
+      top: 22px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #3b82f6;
+      box-shadow: 0 0 10px #3b82f6;
+    }
+    .node b { color: #7dd3fc; }
+    .node p { margin: 8px 0 0; color: #c3cbdb; font-size: 14px; }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>客服问题自动处理 · 事件流演示</h1>
+    <p class="sub">技术栈：DeepSeek API · Tool Calling · 自动分类 · 处理日志</p>
+
+    <div class="input-row">
+      <input type="text" id="question" value="我的快递单号SF123456，怎么还没到？">
+      <button onclick="runDemo()">运行演示</button>
+    </div>
+
+    <div class="timeline" id="timeline">
+      <p style="color:#8b95a8">点击「运行演示」，看这条流水线怎么处理问题 ↑</p>
+    </div>
+  </div>
+
+  <script>
+    // 演示剧本：把第8周 log.md 里那条"精彩案例"的真实记录抄进来
+    const steps = [
+  {t: "① 收到问题",       d: "我的快递单号SF123456，怎么还没到？（15:09:12）"},
+  {t: "② AI 分类完成",     d: "判断为【物流】（15:09:13）"},
+  {t: "③ AI 决定调用工具", d: "query_logistics，参数：{'tracking_number': 'SF123456'}（15:09:14）"},
+  {t: "④ 工具执行完成",   d: "物流状态：包裹已到达【本地分拣中心】，预计明天派送。（单号：SF123456）"},
+  {t: "⑤ AI 生成最终回复", d: "您的快递 SF123456 目前已经到达【本地分拣中心】，预计明天派送，请耐心等待一下～"}
+];
+
+    function runDemo() {
+      const tl = document.getElementById("timeline");
+      tl.innerHTML = "";                       // 清空上一次的演示
+      steps.forEach((s, i) => {                // 每隔0.9秒冒一个节点
+        setTimeout(() => {
+          const div = document.createElement("div");
+          div.className = "node";
+          div.innerHTML = "<b>" + s.t + "</b><p>" + s.d + "</p>";
+          tl.appendChild(div);
+        }, i * 900);
+      });
+    }
+  </script>
+</body>
+</html>
